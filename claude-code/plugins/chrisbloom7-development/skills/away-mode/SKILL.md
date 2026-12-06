@@ -58,13 +58,17 @@ Rules while Away Mode is active:
     ledger; that does **not** end the holding.
   - Once the user answers the current questions, or tells you to hold further questions, go back to
     holding until they ask again.
-  - Apply their answers to the affected PRs when they arrive.
+  - Open questions never block opening a PR. Open it with the default applied, as a **Draft**, and
+    add the `question` label (a default GitHub label). If the repository has no `question` label,
+    skip the label rather than creating one.
+  - Apply their answers to the affected PRs when they arrive: update the body to show each question
+    as answered, and remove the `question` label once none remain open.
 - **Stack PRs** onto the target branch as deep as the work needs: a task that depends on another
   task's output is branched from that task's branch and its PR targets that branch. Independent
   tasks branch from, and target, the target branch.
   - A PR that is the base of **two or more** stacked PRs is marked **Draft**, with a note listing
     the PRs that target it. Update the note and draft state as the stack changes.
-  - A PR with held open questions is also a Draft until they are answered.
+  - A PR with held open questions is also a Draft, labeled `question`, until they are answered.
   - Each reason is independent: answering the questions does not make a PR ready while it is still
     the base of two or more stacked PRs, and a single stacked PR does not stay Draft once its
     questions are answered.
@@ -102,7 +106,7 @@ review.
 | Mistake | Instead |
 |---|---|
 | Starting work because the user said "go, I'm leaving" before confirming scope and branch | Ask the minimum in one message; wait for the go |
-| Asking a question mid-run "just this once" | Pick the default, record it, continue |
+| Asking a question mid-run "just this once", or delaying a PR until it is answered | Pick the default, record it, open the PR as a Draft labeled `question`, continue |
 | Merging a green PR into the target branch | Never; leave it open for the user |
 | Treating "any open questions?" as the end of holding | Answer from the ledger, then keep holding |
 | Marking the base of several stacked PRs ready | Draft, with a note listing its stacked PRs |
