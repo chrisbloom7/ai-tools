@@ -2,6 +2,19 @@
 
 A collection of AI assistant tools and skills, organized by ecosystem.
 
+## Quick start
+
+Add the marketplace in Claude Code, then install the plugins you want:
+
+```
+/plugin marketplace add chrisbloom7/ai-tools
+/plugin install chrisbloom7-development@ai-tools
+/plugin install chrisbloom7-design@ai-tools
+```
+
+Installed skills are namespaced by plugin, for example `/chrisbloom7-development:release`. The
+[Claude Code](#claude-code) section lists every skill and what it needs.
+
 ## Structure
 
 ```
@@ -60,3 +73,13 @@ Logo and brand asset tools.
 | `chrisbloom7-design:logo-package` | Convert raster logo art (PNG) into a brand asset package: SVG lockups and marks, vector PDFs, PNGs, favicons and app icons, with a preflight grade and a conversion report. Does not design or redraw logos |
 
 > Requires [uv](https://docs.astral.sh/uv/), [potrace](https://potrace.sourceforge.net/) and Google Chrome (`brew install uv potrace`). Tested on macOS; Linux is untested (Chrome or Chromium on `PATH` or via `LOGO_PIPELINE_CHROME`); Windows is unsupported. Tests: `cd claude-code/plugins/chrisbloom7-design/skills/logo-package/scripts && uv run pytest`.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a plugin or skill and run the checks. Please also
+read the [Code of Conduct](CODE_OF_CONDUCT.md). For help, see [SUPPORT.md](SUPPORT.md); to report a
+vulnerability, see [SECURITY.md](SECURITY.md).
+
+## License
+
+[GNU General Public License v3.0](LICENSE).
