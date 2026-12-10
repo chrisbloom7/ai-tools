@@ -92,3 +92,15 @@ Not started
 To resume: allow the command above, then say "continue Away Mode"; I will push both branches, open
 the PRs (Drafts where a question is held) and carry on with items 3 to 5.
 ```
+
+### Other hard blockers
+
+A denied command is only one kind. The first line of the report reads like this for the others;
+the rest of the report keeps the same shape.
+
+- **Access:** "Hard blocker: the deploy token expired (401 on every API call). All 3 remaining
+  items need it."
+- **Failing base:** "Hard blocker: `main` fails CI on a change I did not make. Every remaining
+  item rebases onto it."
+- **All items held:** "Hard blocker: the 3 remaining items each wait on a held answer. Nothing is
+  left that I can do without you."
