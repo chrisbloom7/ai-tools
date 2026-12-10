@@ -60,7 +60,7 @@ Worktree, release, demo and unattended-work workflow tools.
 | `chrisbloom7-development:parallel-workstreams` | On explicit request: plan and orchestrate multiple parallel worktree sessions |
 | `chrisbloom7-development:release` | Cut a release: validate, rotate the CHANGELOG, open the release PR, then tag after the owner merges. Project specifics come from a per-project overlay |
 | `chrisbloom7-development:vhs-demo` | Write a short VHS tape (commented commands, blank-line separated), render the GIF and embed it in the README |
-| `chrisbloom7-development:away-mode` | On request ("Away Mode" or "keep working while I'm away"): confirm scope and target branch, then work one queue unattended, holding questions and never auto-merging |
+| `chrisbloom7-development:away-mode` | On request ("Away Mode" or "keep working while I'm away"): confirm scope and target branch, then work one queue unattended, holding questions and never auto-merging ([sample report](claude-code/plugins/chrisbloom7-development/skills/away-mode/references/example-report.md)) |
 
 > Requires [worktrunk CLI](https://worktrunk.dev). `release` opens its PR with `gh` or the GitHub MCP; with neither you get a compare URL. `vhs-demo` needs the [vhs CLI](https://github.com/charmbracelet/vhs).
 

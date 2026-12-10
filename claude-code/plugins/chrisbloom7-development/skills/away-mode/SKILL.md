@@ -122,6 +122,8 @@ and report once:
   A stall on a prompt looks like silence from outside; say so if the run seems to have stopped early.
 - Follow-up tasks added to the queue, and suggestions not started.
 
+See `references/example-report.md` for a sample of this report.
+
 Once the user returns and answers the held questions, apply them, mark ready each PR that has no
 open questions and is not the base of two or more stacked PRs, and tell them which are ready for
 review.
