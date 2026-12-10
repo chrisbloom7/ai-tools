@@ -32,10 +32,27 @@ Look at the whole bundle before starting any of it, then order the queue by, in 
 1. **Priority** (as the user gave it).
 2. **Immediately executable**: has a plan or needs none, and is unblocked.
 3. **Blocks other work**: unblocking items go first.
+4. **Needs no unapproved commands** (tiebreaker only): among otherwise equal items, run first the
+   ones that need only commands already allowed, so a permission stall costs the least.
 
-Present the **scope, target branch and queue order** and wait for an explicit "go". Silence, "sounds
-fine" in a different context, or the user leaving does not count. Do no work on the queue before
-the go-ahead.
+### Permission preflight
+
+A command that needs approval pauses the whole session on the prompt, and the agent cannot skip it
+or work around it. Make those prompts rare before the user leaves:
+
+1. List the commands the queue will need (test runner, linters, `gh`, `wt`, package managers,
+   anything the project instructions name) and compare them with the allowlist in the project and
+   user settings.
+2. Report the gaps in the go-ahead message, for example "these 4 commands are not allowed: add them
+   or accept that the run may stall".
+3. After the go, and **before the user leaves**, run one harmless call per missing command (such as
+   `--version`, `--help` or `git status`) so the user can answer "always allow" while present. Say
+   when the probe is done and it is safe to leave. Do not change the permission mode yourself; you
+   may mention that the user could.
+
+Present the **scope, target branch, queue order and permission gaps** and wait for an explicit "go".
+Silence, "sounds fine" in a different context, or the user leaving does not count. Do no work on the
+queue before the go-ahead.
 
 ## Step 3: Work the queue
 
@@ -78,12 +95,18 @@ Rules while Away Mode is active:
 - **Subagents.** If the user has authorized subagent-driven or parallel work, fan out as widely as
   the dependencies allow and re-plan as finished tasks unblock others. If they have not, work
   sequentially; do not start subagents on your own initiative.
+- **A denied command is a blocked item, not a retry.** If a call is denied (the user declined it,
+  or the mode auto-denies), do not retry it verbatim. You may use an equivalent route that is
+  already approved for the same legitimate purpose (for example `Read`, `Edit` or `Grep` instead of
+  shell, or the GitHub MCP instead of `gh`). Never rewrite the command to slip past a deny; that
+  defeats the policy. If no approved route exists, mark the item blocked in the ledger with the exact
+  command and reason, and pull the next item.
 - **Pull the next item** as soon as the current one is done or blocked. Do not stop to report
   between items.
 
 A **hard blocker** is a condition that prevents pulling *any* more work from the queue: for example
-missing credentials or access, a failing base that every remaining item depends on, or every
-remaining item waiting on a held answer. A single blocked item is not a hard blocker; skip it, mark
+missing credentials or access, a permission prompt nobody is present to answer, a failing base that
+every remaining item depends on, or every remaining item waiting on a held answer. A single blocked item is not a hard blocker; skip it, mark
 it blocked in the ledger and continue.
 
 ## Step 4: End
@@ -95,6 +118,8 @@ and report once:
   waiting on).
 - Every held question with your default and recommendation.
 - Items skipped or blocked, and why; the hard blocker, if any.
+- Every command that was denied or needed approval, so the user can allowlist it before the next run.
+  A stall on a prompt looks like silence from outside; say so if the run seems to have stopped early.
 - Follow-up tasks added to the queue, and suggestions not started.
 
 Once the user returns and answers the held questions, apply them, mark ready each PR that has no
@@ -110,4 +135,6 @@ review.
 | Merging a green PR into the target branch | Never; leave it open for the user |
 | Treating "any open questions?" as the end of holding | Answer from the ledger, then keep holding |
 | Marking the base of several stacked PRs ready | Draft, with a note listing its stacked PRs |
+| Leaving before the permission probe finishes | Run the probe while the user is present; say when it is safe to leave |
+| Retrying a denied command, or rewording it to get past the deny | Use an already-approved equivalent, else mark the item blocked and move on |
 | Pulling in a big unrelated idea as a follow-up | Ledger suggestion only |
